@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ServiceStatus {
+  HEALTHY
+  DEGRADED
+  DOWN
+}
+
+enum EventSeverity {
+  INFO
+  WARN
+  CRITICAL
+}
+
+enum EventKind {
+  DEPLOY
+  ERROR_SPIKE
+  RECOVERY
+  LATENCY
+  HEALTH_CHECK
+  SCENARIO
+}
+
+model Service {
+  id          String        @id @default(cuid())
+  slug        String        @unique
+  displayName String
+  status      ServiceStatus @default(HEALTHY)
+  lastEventAt DateTime?
+  latencyMs   Int           @default(0)
+  events      OpsEvent[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model OpsEvent {
+  id        String        @id @default(cuid())
+  serviceId String
+  service   Service       @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  severity  EventSeverity
+  kind      EventKind
+  message   String
+  createdAt DateTime      @default(now())
+
+  @@index([createdAt(sort: Desc)])
+  @@index([serviceId, createdAt(sort: Desc)])
+}
+
+model DashboardMeta {
+  id      Int @id @default(1)
+  version Int @default(0)
+}
