@@ -19,7 +19,7 @@ Built as portfolio showcase project #1 — realtime full-stack depth for intervi
 - **PostgreSQL** + Prisma 7
 - **WebSocket hub** (`ws`) — separate long-lived process
 - **Upstash Redis** pub/sub (optional; in-memory bus for local dev)
-- **Tailwind CSS v4** + vendored design tokens
+- **Tailwind CSS v4** + shared design-system primitives ([`frontend-design-system-migration`](../frontend-design-system-migration))
 
 ## Quick start
 

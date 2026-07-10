@@ -1,0 +1,116 @@
+/*
+  Design-system tokens for Realtime Operations Dashboard.
+  Vendored from frontend-design-system-migration — keep in sync with tokens-ref.css.
+  Requires html[data-theme="ops"] (see app/layout.tsx).
+*/
+
+/* --- Reference scales (--ref-*) --- */
+:root {
+  --ref-color-neutral-0: #ffffff;
+  --ref-color-neutral-50: #f8fafc;
+  --ref-color-neutral-100: #f1f5f9;
+  --ref-color-neutral-300: #cbd5e1;
+  --ref-color-neutral-500: #64748b;
+  --ref-color-neutral-700: #334155;
+  --ref-color-neutral-900: #0f172a;
+
+  --ref-color-brand-400: #38bdf8;
+  --ref-color-brand-500: #0ea5e9;
+  --ref-color-brand-600: #0284c7;
+
+  --ref-color-success-500: #16a34a;
+  --ref-color-warning-500: #d97706;
+  --ref-color-error-500: #dc2626;
+  --ref-color-info-500: #2563eb;
+
+  --ref-font-size-xs: 0.75rem;
+  --ref-font-size-sm: 0.875rem;
+  --ref-font-size-md: 1rem;
+  --ref-font-size-lg: 1.125rem;
+  --ref-font-size-xl: 1.25rem;
+  --ref-font-size-2xl: 1.5rem;
+
+  --ref-font-weight-regular: 400;
+  --ref-font-weight-medium: 500;
+  --ref-font-weight-semibold: 600;
+  --ref-font-weight-bold: 700;
+
+  --ref-line-height-tight: 1.25;
+  --ref-line-height-normal: 1.5;
+  --ref-line-height-loose: 1.7;
+
+  --ref-space-1: 0.25rem;
+  --ref-space-2: 0.5rem;
+  --ref-space-3: 0.75rem;
+  --ref-space-4: 1rem;
+  --ref-space-5: 1.25rem;
+  --ref-space-6: 1.5rem;
+  --ref-space-8: 2rem;
+  --ref-space-10: 2.5rem;
+  --ref-space-12: 3rem;
+
+  --ref-radius-sm: 0.25rem;
+  --ref-radius-md: 0.5rem;
+  --ref-radius-lg: 0.75rem;
+  --ref-radius-xl: 1rem;
+  --ref-radius-pill: 9999px;
+
+  --ref-shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
+  --ref-shadow-md: 0 4px 12px rgb(15 23 42 / 0.1);
+  --ref-shadow-lg: 0 10px 24px rgb(15 23 42 / 0.14);
+
+  --ref-motion-duration-fast: 120ms;
+  --ref-motion-duration-base: 200ms;
+  --ref-motion-duration-slow: 320ms;
+  --ref-motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* --- Host theme: ops dashboard --- */
+:root,
+[data-theme="ops"] {
+  --color-background: #0b0f17;
+  --color-surface: #121826;
+  --color-surface-elevated: #1a2234;
+  --color-border: #2a3548;
+  --color-text-primary: #e8edf5;
+  --color-text-secondary: #94a3b8;
+  --color-brand: #38bdf8;
+  --color-brand-hover: #7dd3fc;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-info: #38bdf8;
+}
+
+[data-theme="ops"] .status-healthy {
+  border-color: color-mix(in srgb, var(--color-success) 40%, var(--color-border));
+}
+
+[data-theme="ops"] .status-degraded {
+  border-color: color-mix(in srgb, var(--color-warning) 50%, var(--color-border));
+}
+
+[data-theme="ops"] .status-down {
+  border-color: color-mix(in srgb, var(--color-error) 55%, var(--color-border));
+}
+
+/* Outline button defaults (from design-system globals) */
+.ds-btn-outline,
+.ds-btn-outline-sm {
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    color var(--ref-motion-duration-base) var(--ref-motion-ease-standard),
+    box-shadow var(--ref-motion-duration-base) var(--ref-motion-ease-standard),
+    transform var(--ref-motion-duration-base) var(--ref-motion-ease-standard);
+}
+
+.ds-btn-outline:hover,
+.ds-btn-outline:focus-visible,
+.ds-btn-outline-sm:hover,
+.ds-btn-outline-sm:focus-visible {
+  outline: none;
+  color: var(--color-brand-hover);
+  box-shadow: var(--ref-shadow-sm);
+}
