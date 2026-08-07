@@ -14,10 +14,18 @@ export function SimulatorToolbar() {
         Demo controls
       </CardTitle>
       <CardContent className="mt-2 flex flex-wrap gap-2">
-        <Button size="sm" variant="secondary" onClick={() => void call('/api/simulator/start', 'POST')}>
+        <Button
+          size="sm"
+          variant="secondary"
+          onClick={() => void call('/api/simulator/start', 'POST')}
+        >
           Start simulator
         </Button>
-        <Button size="sm" variant="ghost" onClick={() => void call('/api/simulator/start', 'DELETE')}>
+        <Button
+          size="sm"
+          variant="ghost"
+          onClick={() => void call('/api/simulator/start', 'DELETE')}
+        >
           Stop simulator
         </Button>
         <Button

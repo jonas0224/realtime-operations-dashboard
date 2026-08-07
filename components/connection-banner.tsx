@@ -42,9 +42,7 @@ export function ConnectionBanner({ state, onRefresh, staleSeconds }: Props) {
       <div className="flex items-center gap-2">
         <Badge variant={VARIANT[state]}>{LABEL[state]}</Badge>
         {state === 'stale' && staleSeconds != null ? (
-          <span className="text-[var(--color-text-secondary)]">
-            No updates for {staleSeconds}s
-          </span>
+          <span className="text-[var(--color-text-secondary)]">No updates for {staleSeconds}s</span>
         ) : null}
         {state === 'disconnected' ? (
           <span className="text-[var(--color-text-secondary)]">

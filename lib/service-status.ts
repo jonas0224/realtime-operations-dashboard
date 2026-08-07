@@ -10,10 +10,7 @@ export type RecentEvent = {
   createdAt: Date
 }
 
-export function deriveServiceStatus(
-  recentEvents: RecentEvent[],
-  now = Date.now(),
-): ServiceStatus {
+export function deriveServiceStatus(recentEvents: RecentEvent[], now = Date.now()): ServiceStatus {
   const inWindow = recentEvents.filter((e) => now - e.createdAt.getTime() <= CRITICAL_WINDOW_MS)
 
   const criticalCount = inWindow.filter((e) => e.severity === 'CRITICAL').length

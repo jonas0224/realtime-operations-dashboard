@@ -20,16 +20,76 @@ const SEED_EVENTS: Array<{
   message: string
   minutesAgo: number
 }> = [
-  { slug: 'api-gateway', severity: 'INFO', kind: 'DEPLOY', message: 'v2.14.0 deployed to production', minutesAgo: 120 },
-  { slug: 'search', severity: 'WARN', kind: 'LATENCY', message: 'P95 latency at 420ms', minutesAgo: 45 },
-  { slug: 'inventory', severity: 'INFO', kind: 'HEALTH_CHECK', message: 'Stock sync completed', minutesAgo: 30 },
-  { slug: 'notifications', severity: 'INFO', kind: 'HEALTH_CHECK', message: 'Email queue drained', minutesAgo: 25 },
-  { slug: 'auth', severity: 'WARN', kind: 'LATENCY', message: 'Token validation slow on edge region', minutesAgo: 18 },
-  { slug: 'checkout', severity: 'INFO', kind: 'HEALTH_CHECK', message: 'Cart service healthy', minutesAgo: 15 },
-  { slug: 'analytics', severity: 'INFO', kind: 'DEPLOY', message: 'ETL pipeline scheduled run OK', minutesAgo: 12 },
-  { slug: 'payments', severity: 'WARN', kind: 'LATENCY', message: 'Elevated decline rate on card network', minutesAgo: 8 },
-  { slug: 'api-gateway', severity: 'INFO', kind: 'HEALTH_CHECK', message: 'Rate limiter within thresholds', minutesAgo: 5 },
-  { slug: 'search', severity: 'INFO', kind: 'RECOVERY', message: 'Index rebuild finished', minutesAgo: 3 },
+  {
+    slug: 'api-gateway',
+    severity: 'INFO',
+    kind: 'DEPLOY',
+    message: 'v2.14.0 deployed to production',
+    minutesAgo: 120,
+  },
+  {
+    slug: 'search',
+    severity: 'WARN',
+    kind: 'LATENCY',
+    message: 'P95 latency at 420ms',
+    minutesAgo: 45,
+  },
+  {
+    slug: 'inventory',
+    severity: 'INFO',
+    kind: 'HEALTH_CHECK',
+    message: 'Stock sync completed',
+    minutesAgo: 30,
+  },
+  {
+    slug: 'notifications',
+    severity: 'INFO',
+    kind: 'HEALTH_CHECK',
+    message: 'Email queue drained',
+    minutesAgo: 25,
+  },
+  {
+    slug: 'auth',
+    severity: 'WARN',
+    kind: 'LATENCY',
+    message: 'Token validation slow on edge region',
+    minutesAgo: 18,
+  },
+  {
+    slug: 'checkout',
+    severity: 'INFO',
+    kind: 'HEALTH_CHECK',
+    message: 'Cart service healthy',
+    minutesAgo: 15,
+  },
+  {
+    slug: 'analytics',
+    severity: 'INFO',
+    kind: 'DEPLOY',
+    message: 'ETL pipeline scheduled run OK',
+    minutesAgo: 12,
+  },
+  {
+    slug: 'payments',
+    severity: 'WARN',
+    kind: 'LATENCY',
+    message: 'Elevated decline rate on card network',
+    minutesAgo: 8,
+  },
+  {
+    slug: 'api-gateway',
+    severity: 'INFO',
+    kind: 'HEALTH_CHECK',
+    message: 'Rate limiter within thresholds',
+    minutesAgo: 5,
+  },
+  {
+    slug: 'search',
+    severity: 'INFO',
+    kind: 'RECOVERY',
+    message: 'Index rebuild finished',
+    minutesAgo: 3,
+  },
 ]
 
 async function main() {

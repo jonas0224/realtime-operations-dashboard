@@ -1,9 +1,5 @@
 import { prisma } from '@/lib/prisma'
-import {
-  bumpVersion,
-  toEventDto,
-  toServiceDto,
-} from '@/lib/dashboard-data'
+import { bumpVersion, toEventDto, toServiceDto } from '@/lib/dashboard-data'
 import { publishRealtime } from '@/lib/realtime-bus'
 import { deriveServiceStatus } from '@/lib/service-status'
 import type { EventKind, EventSeverity } from '@/generated/prisma/client'
@@ -100,8 +96,7 @@ async function emitRandomEvent() {
 
   const service = pickRandom(services)
   const roll = Math.random()
-  const severity: EventSeverity =
-    roll > 0.92 ? 'CRITICAL' : roll > 0.7 ? 'WARN' : 'INFO'
+  const severity: EventSeverity = roll > 0.92 ? 'CRITICAL' : roll > 0.7 ? 'WARN' : 'INFO'
 
   await emitOpsEvent({
     serviceSlug: service.slug,

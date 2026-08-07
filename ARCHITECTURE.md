@@ -67,11 +67,11 @@ Run locally: `npm run dev` (concurrently with Next.js).
 
 ## API routes
 
-| Route | Method | Purpose |
-|-------|--------|---------|
-| `/api/dashboard/snapshot` | GET | Full dashboard state + ETag |
-| `/api/simulator/start` | POST/DELETE/GET | Start/stop/status (guarded) |
-| `/api/simulator/scenario` | POST | `payments_down` / `recovery` |
+| Route                     | Method          | Purpose                      |
+| ------------------------- | --------------- | ---------------------------- |
+| `/api/dashboard/snapshot` | GET             | Full dashboard state + ETag  |
+| `/api/simulator/start`    | POST/DELETE/GET | Start/stop/status (guarded)  |
+| `/api/simulator/scenario` | POST            | `payments_down` / `recovery` |
 
 ## Security notes (v1)
 

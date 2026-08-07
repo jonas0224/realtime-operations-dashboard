@@ -17,7 +17,9 @@
     "db:seed": "tsx prisma/seed.ts",
     "db:setup": "docker compose up -d && prisma migrate deploy && npm run db:seed",
     "smoke:realtime": "tsx scripts/smoke-realtime.ts",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
@@ -43,6 +45,7 @@
     "concurrently": "^10.0.3",
     "eslint": "^9",
     "eslint-config-next": "16.2.9",
+    "prettier": "^3.9.6",
     "prisma": "^7.8.0",
     "tailwindcss": "^4",
     "tsx": "^4.22.4",

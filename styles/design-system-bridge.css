@@ -67,7 +67,7 @@
 
 /* --- Host theme: ops dashboard --- */
 :root,
-[data-theme="ops"] {
+[data-theme='ops'] {
   --color-background: #0b0f17;
   --color-surface: #121826;
   --color-surface-elevated: #1a2234;
@@ -82,15 +82,15 @@
   --color-info: #38bdf8;
 }
 
-[data-theme="ops"] .status-healthy {
+[data-theme='ops'] .status-healthy {
   border-color: color-mix(in srgb, var(--color-success) 40%, var(--color-border));
 }
 
-[data-theme="ops"] .status-degraded {
+[data-theme='ops'] .status-degraded {
   border-color: color-mix(in srgb, var(--color-warning) 50%, var(--color-border));
 }
 
-[data-theme="ops"] .status-down {
+[data-theme='ops'] .status-down {
   border-color: color-mix(in srgb, var(--color-error) 55%, var(--color-border));
 }
 
